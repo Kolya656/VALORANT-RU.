@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALORANT RU</title>
+<style>
+body{background:#10131b;color:white;font-family:Arial;padding:20px}
+h1{color:#ff4655}
+input{width:95%;padding:14px;border-radius:8px}
+.item{background:#252e3e;padding:14px;margin:10px 0;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>VALORANT RU</h1>
+<p>Русский справочник</p>
+<input id="q" placeholder="Поиск оружия и агентов..." oninput="find()">
+<div id="list"></div>
+<script>
+const data=[
+["Classic","Классика"],
+["Ghost","Призрак"],
+["Sheriff","Шериф"],
+["Spectre","Спектр"],
+["Phantom","Фантом"],
+["Vandal","Вандал"],
+["Operator","Оператор"],
+["Jett","Джетт"],
+["Sage","Сейдж"],
+["Raze","Рейз"],
+["Phoenix","Феникс"],
+["Cypher","Сайфер"],
+["Viper","Вайпер"],
+["Sova","Сова"],
+["Spike","Спайк"]
+];
+function find(){
+let q=document.getElementById('q').value.toLowerCase();
+document.getElementById('list').innerHTML=data
+.filter(x=>x.join(' ').toLowerCase().includes(q))
+.map(x=>'<div class="item"><b>'+x[1]+'</b><br>'+x[0]+'</div>').join('');
+}
+find();
+</script>
+</body>
+</html>
